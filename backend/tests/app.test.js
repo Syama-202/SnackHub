@@ -43,7 +43,14 @@ describe('platform', () => {
   it('answers /health and sets security headers', async () => {
     const res = await request(appWith()).get('/health');
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ ok: true });
+    expect(res.body).toEqual({
+      isError: false,
+      success: true,
+      message: 'SnackHub Server is Currently Live!',
+      data: null,
+      status: 200,
+      statusCode: 200,
+    });
     expect(res.headers['x-content-type-options']).toBe('nosniff');
     expect(res.headers['x-powered-by']).toBeUndefined();
   });

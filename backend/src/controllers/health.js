@@ -3,7 +3,14 @@
 
 /** GET /health: the process is up. */
 export function health(req, res) {
-  res.json({ ok: true });
+  res.json({
+    isError: false,
+    success: true,
+    message: 'SnackHub Server is Currently Live!',
+    data: null,
+    status: 200,
+    statusCode: 200,
+  });
 }
 
 /** GET /ready: every module can reach its own schema. 503 if any cannot. */
