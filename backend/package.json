@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "SnackHub backend: Express modular monolith (Identity, Catalog, Order, Dispatch, Payment, Notify) on MySQL 8",
+  "description": "SnackHub backend: Express modular monolith (Identity, Catalog, Order, Dispatch, Payment, Notify) on PostgreSQL 17",
   "engines": {
     "node": ">=20.6"
   },

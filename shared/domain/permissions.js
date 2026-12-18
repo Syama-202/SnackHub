@@ -1,7 +1,8 @@
 /**
  * Who may do what. One account (one email) can hold several roles; each portal signs in
  * separately and its token carries only that portal's role. A permission comes from the
- * role in the token, which the server re-reads from MySQL on every protected route, never
+ * role in the token. The server checks active membership in PostgreSQL for role and
+ * permission checks. It never takes the role
  * from the body, a URL or local storage.
  *
  * Holding the seller or rider role is not the same as being approved: the business

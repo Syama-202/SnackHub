@@ -5,7 +5,7 @@ export default defineConfig({
     environment: 'node',
     setupFiles: ['./tests/setup.js'],
     testTimeout: 20_000,
-    // database tests share one MySQL; run files one after another
+    // database tests share one PostgreSQL database; run files one after another
     fileParallelism: false,
   },
 });

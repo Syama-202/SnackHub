@@ -53,7 +53,7 @@ React 19, Redux Toolkit and Tailwind CSS v4, following the old frontend kept in 
 | Helpers and fixed lists | `src/utils/assets.jsx` (image URLs), `src/constants/catalog.jsx` (categories, moods, regions), `src/assets/ready.json` (ready images) |
 | Design tokens and utilities (22.1 to 22.3) | `src/styles/index.css` (`@theme` tokens and animations, `@utility glass`, `bg-hero`, `lift`, `shine`, `reveal`, `reveal-mask`, `split-words`, `parallax`) |
 | Business rules as pure functions | `../shared/domain/` via the `@shared` alias, also used by the API (promise 8.3, penalty 8.4, states 10.1, triage 10.7) |
-| Mock API and simulator | `src/mocks/` (demo data from `../shared/seed/seed.js`, the same data `npm run seed` loads into MySQL). Demo sessions stay in the mock; every real account, the catalog reads and the admin verification pages go to the backend |
+| Mock API and simulator | `src/mocks/` (demo data from `../shared/seed/seed.js`, the same data `npm run seed` loads into PostgreSQL). Demo sessions stay in the mock; every real account, the catalog reads and the admin verification pages go to the backend |
 | Admin console (separate build and store) | `src/admin/` (`App.jsx`, `store.jsx`, `pages/`) |
 
 All server data goes through `createAsyncThunk` thunks in the slices (shared error handling in
