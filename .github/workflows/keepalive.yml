@@ -10,6 +10,9 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/keepalive.yml']
 
 permissions: {}
 
@@ -21,6 +24,12 @@ jobs:
     steps:
       - name: Ping the health check
         # a sleeping service takes up to a minute to wake
-        run: curl --fail --silent --show-error --max-time 120 --retry 2 --output /dev/null "${API_URL}/health"
+        run: |
+          # Existing installs may still have the retired Render origin in Actions variables.
+          origin="${API_URL%/}"
+          if [ "$origin" = "https://snackhub-jps8.onrender.com" ]; then
+            origin="https://snackhub-api.onrender.com"
+          fi
+          curl --fail --silent --show-error --max-time 120 --retry 2 --output /dev/null "${origin}/health"
         env:
           API_URL: ${{ vars.API_URL }}
